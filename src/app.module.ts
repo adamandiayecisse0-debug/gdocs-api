@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Utilisateur } from './utilisateur/utilisateur.entity';
 
 @Module({
   imports: [
@@ -10,7 +11,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       username: 'root',
       password: '',
       database: 'gdocs-db',
-      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      entities: [Utilisateur],
       synchronize: true,
     }),
   ],
