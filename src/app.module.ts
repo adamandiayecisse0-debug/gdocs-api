@@ -3,7 +3,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Utilisateur } from './utilisateur/utilisateur.entity';
 import { Categorie } from './categorie/categorie.entity'; 
 import { Document } from './document/document.entity';   
-import { Historique } from './historique/historique.entity';   
+import { Historique } from './historique/historique.entity';  
+import { AuthModule } from './auth/auth.module';
+
 
 @Module({
   imports: [
@@ -17,6 +19,7 @@ import { Historique } from './historique/historique.entity';
       entities: [Utilisateur, Categorie, Document, Historique],
       synchronize: true,
     }),
+    AuthModule,
   ],
 })
 export class AppModule {}
